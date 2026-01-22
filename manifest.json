@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "InstaCheck - Non-Followers Finder",
+  "version": "2.0.0",
+  "description": "Find and manage Instagram users who don't follow you back",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.instagram.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["content.js"]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📷 Instagram Non-Followers</h1>
+    
+    <div id="status" class="status">
+      Ready to scan
+    </div>
+    
+    <div id="progress-container" class="progress-container hidden">
+      <div class="progress-bar">
+        <div id="progress" class="progress"></div>
+      </div>
+      <div id="progress-text" class="progress-text"></div>
+    </div>
+    
+    <button id="fetchBtn" class="btn primary">
+      Find Non-Followers
+    </button>
+    
+    <div id="stats" class="stats hidden">
+      <div class="stat">
+        <span class="stat-value" id="followingCount">0</span>
+        <span class="stat-label">Following</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="followersCount">0</span>
+        <span class="stat-label">Followers</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="nonFollowersCount">0</span>
+        <span class="stat-label">Don't Follow Back</span>
+      </div>
+    </div>
+    
+    <div id="results" class="results hidden">
+      <h2>Users who don't follow you back:</h2>
+      
+      <!-- Selection Controls -->
+      <div id="selectionControls" class="selection-controls">
+        <div class="select-all-container">
+          <input type="checkbox" id="selectAll" class="checkbox">
+          <label for="selectAll">Select All</label>
+        </div>
+        <span id="selectedCount" class="selected-count">0 selected</span>
+      </div>
+      
+      <!-- Unfollow Button -->
+      <button id="unfollowBtn" class="btn danger hidden">
+        🚫 Unfollow Selected (<span id="unfollowCount">0</span>)
+      </button>
+      
+      <div id="userList" class="user-list"></div>
+    </div>
+    
+    <div id="error" class="error hidden"></div>
+    
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal hidden">
+      <div class="modal-content">
+        <h3>⚠️ Confirm Unfollow</h3>
+        <p>Are you sure you want to unfollow <strong id="confirmCount">0</strong> users?</p>
+        <p class="warning-text">This action cannot be undone easily. Instagram may also temporarily limit your account if you unfollow too many people at once.</p>
+        <div class="modal-buttons">
+          <button id="cancelBtn" class="btn secondary">Cancel</button>
+          <button id="confirmBtn" class="btn danger">Yes, Unfollow</button>
+        </div>
+      </div>
+    </div>
+    <!-- Filter Controls -->
+<div id="filterControls" class="filter-controls hidden">
+  <div class="filter-row">
+    <label>Filter by:</label>
+    <select id="accountTypeFilter" class="filter-select">
+      <option value="all">All Accounts</option>
+      <option value="verified">Verified Only</option>
+      <option value="business">Business Only</option>
+      <option value="personal">Personal Only</option>
+    </select>
+  </div>
+  
+  <div class="filter-row">
+    <label>Followers:</label>
+    <select id="followerCountFilter" class="filter-select">
+      <option value="all">Any</option>
+      <option value="0-1000">0 - 1K</option>
+      <option value="1000-10000">1K - 10K</option>
+      <option value="10000-100000">10K - 100K</option>
+      <option value="100000+">100K+</option>
+    </select>
+  </div>
+  
+  <div class="filter-row">
+    <input type="text" id="searchFilter" class="search-input" placeholder="🔍 Search username...">
+  </div>
+  
+  <div class="filter-row">
+    <label>Sort by:</label>
+    <select id="sortFilter" class="filter-select">
+      <option value="username">Username (A-Z)</option>
+      <option value="username-desc">Username (Z-A)</option>
+      <option value="followers-high">Most Followers</option>
+      <option value="followers-low">Least Followers</option>
+    </select>
+  </div>
+</div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
